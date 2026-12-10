@@ -27,6 +27,8 @@ export function createApp(config) {
         res.status(ready ? 200 : 503).json({ success: ready, data: { service: 'autodeal-api', database: ready ? 'connected' : 'disconnected' } });
     });
     app.use('/api/auth', authRoutes(config));
+
+    
     app.use('/api/vehicles', vehicleRoutes(config));
     app.use('/api/bookings', bookingRoutes(config));
     app.use('/api/enquiries', enquiryRoutes(config));
