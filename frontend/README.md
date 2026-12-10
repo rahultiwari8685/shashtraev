@@ -1,6 +1,6 @@
-# AutoDeal-inspired Next.js frontend V2
+# shashraEV-inspired Next.js frontend V2
 
-A new version of the existing V1 project, independently implemented using the public Home 01 layout at https://autodealnextjs.vercel.app/ as a design reference. This is not the purchased ThemeForest template, a pixel-perfect clone, or a copy of its source. It includes one homepage and the core marketplace pages, not all ten original homepages, map layouts or five detail variants.
+A new version of the existing V1 project, independently implemented using the public Home 01 layout at https://shashraEVnextjs.vercel.app/ as a design reference. This is not the purchased ThemeForest template, a pixel-perfect clone, or a copy of its source. It includes one homepage and the core marketplace pages, not all ten original homepages, map layouts or five detail variants.
 
 ## Run locally
 

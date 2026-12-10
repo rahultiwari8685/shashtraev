@@ -51,7 +51,7 @@ export function Footer() {
         <div className="container footer-grid"><div><Logo /><p>Discover a better way to buy and sell your next car.</p><div className="social"><a href="https://www.facebook.com/" aria-label="Facebook"><Facebook size={18} /></a><a href="https://www.instagram.com/" aria-label="Instagram"><Instagram size={18} /></a><Link href="/contact" aria-label="Contact"><Mail size={18} /></Link></div>
         </div>
         <div>
-            <h3>About AutoDeal</h3>
+            <h3>About shashraEV</h3>
             <Link href="/about">About us</Link>
             <Link href="/contact">Contact us</Link>
             <Link href="/faq">FAQs</Link>
@@ -76,7 +76,7 @@ export function Footer() {
         </div>
     </div>
     <div className="container footer-bottom">
-        © {new Date().getFullYear()} AutoDeal-inspired demo.
+        © {new Date().getFullYear()} shashraEV-inspired demo.
         <span>Find your next drive.</span>
     </div>
 </footer> }

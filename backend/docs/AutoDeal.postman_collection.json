@@ -1,6 +1,6 @@
 {
   "info": {
-    "name": "AutoDeal Phase 2",
+    "name": "shashraEV Phase 2",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "description": "Set your own admin and customer credentials locally; run seed first. Do not share credentials or access tokens."
   },

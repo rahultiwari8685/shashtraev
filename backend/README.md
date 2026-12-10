@@ -1,13 +1,13 @@
-# AutoDeal — Phase 2 API
+# shashraEV — Phase 2 API
 
-Separate Node.js 22+, Express 5 and MongoDB backend for the AutoDeal V2 Next.js frontend. This package is backend-only; the frontend ZIP remains unchanged. Vehicle response fields and nine seeded vehicle slugs come from V2's `lib/data.ts`. Demo prices remain USD, mileage is km, and rentals are UTC calendar days with an exclusive return date. The seed is illustrative and is not real inventory.
+Separate Node.js 22+, Express 5 and MongoDB backend for the shashraEV V2 Next.js frontend. This package is backend-only; the frontend ZIP remains unchanged. Vehicle response fields and nine seeded vehicle slugs come from V2's `lib/data.ts`. Demo prices remain USD, mileage is km, and rentals are UTC calendar days with an exclusive return date. The seed is illustrative and is not real inventory.
 
 ## 1. Run locally (Windows / PowerShell)
 
 Install Node.js 22+ and MongoDB Community Server and start the MongoDB service. Alternatively, if Docker Desktop is installed, run `docker compose up -d` in this folder for a local development-only MongoDB. Do not use the supplied unauthenticated MongoDB container in production.
 
 ```powershell
-cd autodeal-backend
+cd shashraEV-backend
 npm install
 Copy-Item .env.example .env
 node -e "console.log(require('node:crypto').randomBytes(48).toString('hex'))"
@@ -17,7 +17,7 @@ Copy the generated random string into `JWT_SECRET` in `.env`. Set the database U
 
 ```dotenv
 PORT=5000
-MONGODB_URI=mongodb://127.0.0.1:27017/autodeal
+MONGODB_URI=mongodb://127.0.0.1:27017/shashraEV
 FRONTEND_ORIGINS=http://localhost:3000
 # Fill JWT_SECRET, ADMIN_EMAIL, ADMIN_PASSWORD with your own values.
 ```
@@ -32,7 +32,7 @@ Open http://localhost:5000/api/health and http://localhost:5000/api/vehicles in 
 
 ## 2. Test the API
 
-Import `docs/AutoDeal.postman_collection.json` into Postman. Login with the admin credentials you created. The collection stores admin/customer access tokens as collection variables; do not share exported tokens or set secrets as shared values. The collection includes sample registration, listing retrieval, booking, enquiry, favorite and moderation requests.
+Import `docs/shashraEV.postman_collection.json` into Postman. Login with the admin credentials you created. The collection stores admin/customer access tokens as collection variables; do not share exported tokens or set secrets as shared values. The collection includes sample registration, listing retrieval, booking, enquiry, favorite and moderation requests.
 
 ```powershell
 npm run check

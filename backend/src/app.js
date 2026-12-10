@@ -24,11 +24,11 @@ export function createApp(config) {
     app.use(rateLimit({ windowMs: 15 * 60 * 1000, limit: 300, standardHeaders: 'draft-7', legacyHeaders: false, message: { success: false, message: 'Too many requests' } }));
     app.get('/api/health', (req, res) => {
         const ready = mongoose.connection.readyState === 1;
-        res.status(ready ? 200 : 503).json({ success: ready, data: { service: 'autodeal-api', database: ready ? 'connected' : 'disconnected' } });
+        res.status(ready ? 200 : 503).json({ success: ready, data: { service: 'shashraEV-api', database: ready ? 'connected' : 'disconnected' } });
     });
     app.use('/api/auth', authRoutes(config));
 
-    
+
     app.use('/api/vehicles', vehicleRoutes(config));
     app.use('/api/bookings', bookingRoutes(config));
     app.use('/api/enquiries', enquiryRoutes(config));

@@ -4,7 +4,7 @@ import { createApp } from './app.js';
 try {
     const config = loadConfig();
     await connectDB(config.mongoUri);
-    const server = createApp(config).listen(config.port, () => console.log(`AutoDeal API listening on port ${config.port}`));
+    const server = createApp(config).listen(config.port, () => console.log(`shashraEV API listening on port ${config.port}`));
     server.on('error', async e => {
         console.error('HTTP server error:', e.code || e.name); await disconnectDB();
         process.exit(1);

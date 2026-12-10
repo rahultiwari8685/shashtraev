@@ -5,6 +5,6 @@ services:
     ports:
       - "127.0.0.1:27017:27017"
     volumes:
-      - autodeal-data:/data/db
+      - shashraEV-data:/data/db
 volumes:
-  autodeal-data:
+  shashraEV-data:

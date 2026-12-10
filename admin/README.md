@@ -1,15 +1,15 @@
-# AutoDeal Admin — Phase 3
+# shashraEV Admin — Phase 3
 
-A standalone React + Vite administration frontend for the existing AutoDeal Phase 2 Express/MongoDB API. No mock dashboard data. The existing backend enforces admin permissions, and the frontend uses the actual admin endpoints and data structures. Original orange/white dashboard design, not a licensed template.
+A standalone React + Vite administration frontend for the existing shashraEV Phase 2 Express/MongoDB API. No mock dashboard data. The existing backend enforces admin permissions, and the frontend uses the actual admin endpoints and data structures. Original orange/white dashboard design, not a licensed template.
 
 ## Local setup (Windows PowerShell)
 
-Use Node.js 22 or newer. Keep these as separate sibling folders: `autodeal-nextjs` (customer website), `autodeal-backend` (Phase 2), `autodeal-admin` (this ZIP).
+Use Node.js 22 or newer. Keep these as separate sibling folders: `shashraEV-nextjs` (customer website), `shashraEV-backend` (Phase 2), `shashraEV-admin` (this ZIP).
 
 1. Start MongoDB or the backend's Docker Compose configuration. Open the backend folder and confirm its `.env` has a valid MongoDB URI, a generated JWT secret, and `FRONTEND_ORIGINS=http://localhost:3000,http://localhost:5173`. Keep existing values for other variables. Restart the backend after modifying `.env`.
 2. If no admin exists, set `ADMIN_NAME`, `ADMIN_EMAIL` and `ADMIN_PASSWORD` (at least 12 characters) in the backend `.env`, then run `npm run create-admin` in that folder. If you already seeded the backend, use your existing admin account. `npm run seed` is optional for demo data. Never put the admin password or JWT secret into the admin project's `.env`.
 3. Run `npm run dev` in the backend folder. Check `http://localhost:5000/api/health` returns `success: true` and database connected.
-4. Open this folder (`autodeal-admin`) in another VS Code terminal:
+4. Open this folder (`shashraEV-admin`) in another VS Code terminal:
 
    ```powershell
    Copy-Item .env.example .env
