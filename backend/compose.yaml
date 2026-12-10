@@ -1,0 +1,10 @@
+# Local development only. Do not expose this unauthenticated instance to the internet.
+services:
+  mongo:
+    image: mongo:8.0
+    ports:
+      - "127.0.0.1:27017:27017"
+    volumes:
+      - autodeal-data:/data/db
+volumes:
+  autodeal-data:

@@ -1,0 +1,18 @@
+export class ApiError extends Error {
+  constructor(message,status=0){super(message);this.name='ApiError';this.status=status;}
+}
+export function createApi(base,{token='',onUnauthorized=()=>{},fetcher=globalThis.fetch}={}){
+  const url=new URL(base);if(!['http:','https:'].includes(url.protocol)||url.username||url.password||url.search||url.hash)throw new Error('Invalid API URL');
+  const root=url.href.replace(/\/$/,'');
+  return async function request(path,{method='GET',body,signal}={}){
+    if(!path.startsWith('/')||path.startsWith('//'))throw new Error('API path must be relative');
+    let response;
+    try{response=await fetcher(root+path,{method,headers:{Accept:'application/json',...(body!==undefined?{'Content-Type':'application/json'}:{}),...(token?{Authorization:`Bearer ${token}`}:{})},...(body!==undefined?{body:JSON.stringify(body)}:{}),signal,cache:'no-store',credentials:'omit'});}catch(e){if(e.name==='AbortError')throw e;throw new ApiError('Cannot connect to the API. Check that the backend is running and its CORS configuration allows this admin origin.');}
+    let json;try{json=await response.json();}catch{json=null;}
+    if(response.status===401&&token)onUnauthorized();
+    if(!response.ok||!json?.success){const details=Array.isArray(json?.errors)?json.errors.map(e=>`${e.field||'Request'}: ${e.message}`).join('; '):'';throw new ApiError([json?.message||`Request failed (${response.status})`,details].filter(Boolean).join(' — '),response.status);}
+    return json;
+  };
+}
+export const segment=x=>encodeURIComponent(String(x));
+export function pagePath(path,page=1,limit=12,status=''){const q=new URLSearchParams({page:String(page),limit:String(limit)});if(status)q.set('status',status);return `${path}?${q}`;}

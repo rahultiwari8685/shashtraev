@@ -1,0 +1,82 @@
+'use client';
+import Link from 'next/link'; 
+import { usePathname, useRouter } from 'next/navigation'; 
+import { CarFront, ChevronDown, Heart, Menu, X, Search, UserRound, Plus, GitCompareArrows, Facebook, Instagram, Mail, ArrowUpRight } from 'lucide-react'; 
+import { useState } from 'react'; 
+import { useStore } from './store';
+export function Logo() { 
+    return <Link href="/" className="logo"><CarFront size={38} strokeWidth={2.2} />
+    <span>auto<span>deal</span>
+    <small>YOUR NEXT DRIVE</small></span>
+    </Link>
+     }
+const navGroups = [{ label: 'Listing Car', items: [['Listing grid', '/listings'], ['Listing list', '/listings?view=list'], ['New cars', '/listings?condition=New'], ['Used cars', '/listings?condition=Used'], ['Compare cars', '/compare']] }, { label: 'Page', items: [['About us', '/about'], ['FAQs', '/faq'], ['Pricing', '/pricing'], ['Dealer listing', '/dealers'], ['Sale agents', '/agents'], ['Dashboard', '/dashboard']] }, { label: 'Blog', items: [['Blog grid', '/blog'], ['Blog list', '/blog/list']] }];
+export function Header() { 
+    const path = usePathname(); 
+    const router = useRouter(); 
+    const { saved, compare } = useStore(); 
+    const [menu, setMenu] = useState(false); 
+    const [search, setSearch] = useState(false); 
+    const [q, setQ] = useState(''); const [open, setOpen] = useState('');
+     const close = () => { setMenu(false); setOpen('') }; 
+     return <header className="header" onKeyDown={e => { if (e.key === 'Escape') { close(); setSearch(false) } }}>
+        <div className="nav-shell">
+            <Logo />
+     <button className="icon mobile-toggle" aria-label="Toggle navigation" aria-expanded={menu} aria-controls="main-nav" onClick={() => setMenu(!menu)}>{menu ? <X /> : <Menu />}
+     </button>
+     <nav id="main-nav" aria-label="Main navigation" className={menu ? 'nav open' : 'nav'}>
+        <Link href="/" className={path === '/' ? 'active' : ''} onClick={close}>Home</Link>
+        {navGroups.map(g => <div className="nav-group" key={g.label}>
+            <button aria-expanded={open === g.label} className={'nav-label ' + (g.items.some(([, href]) => path === href.split('?')[0]) ? 'active' : '')} onClick={() => setOpen(open === g.label ? '' : g.label)}>{g.label}<ChevronDown size={14} />
+            </button>{open === g.label && <div className="nav-dropdown">{g.items.map(([label, href]) => <Link href={href} key={href} onClick={close}>{label}</Link>)}</div>}</div>)}
+            <Link href="/contact" className={path === '/contact' ? 'active' : ''} onClick={close}>Contact</Link>
+            <div className="mobile-extra"><Link href="/dashboard" onClick={close}>My account</Link><Link href="/add-listing" onClick={close}>Add listing</Link>
+            </div>
+            </nav>
+            <div className="nav-actions"><button className="icon" aria-label="Search" aria-expanded={search} onClick={() => { setSearch(!search); close() }}><Search size={20} /></button><Link className="icon count-icon" href="/favorites" aria-label="Saved cars" onClick={close}><Heart size={20} />{saved.length > 0 && <b>{saved.length}</b>}
+            </Link>
+            <Link className="icon count-icon" href="/compare" aria-label="Compare cars" onClick={close}>
+            <GitCompareArrows size={20} />{compare.length > 0 && <b>{compare.length}</b>}
+            </Link>
+            <Link className="login-link" href="/dashboard" onClick={close}>
+            <UserRound size={19} /> My account</Link>
+            <Link className="btn primary add-nav" href="/add-listing" onClick={close}><Plus size={18} /> Add listing</Link>
+            </div>
+            </div>{search && <form className="nav-search container" onSubmit={e => { e.preventDefault(); router.push('/listings?q=' + encodeURIComponent(q)); setSearch(false) }}><input autoFocus aria-label="Search make or model" placeholder="Search make or model" value={q} onChange={e => setQ(e.target.value)} />
+            <button className="btn primary">Search</button></form>}
+            </header>
+             }
+export function Footer() { 
+    const [sub, setSub] = useState(false); return <footer className="footer">
+        <div className="container footer-grid"><div><Logo /><p>Discover a better way to buy and sell your next car.</p><div className="social"><a href="https://www.facebook.com/" aria-label="Facebook"><Facebook size={18} /></a><a href="https://www.instagram.com/" aria-label="Instagram"><Instagram size={18} /></a><Link href="/contact" aria-label="Contact"><Mail size={18} /></Link></div>
+        </div>
+        <div>
+            <h3>About AutoDeal</h3>
+            <Link href="/about">About us</Link>
+            <Link href="/contact">Contact us</Link>
+            <Link href="/faq">FAQs</Link>
+            <Link href="/blog">Car news</Link>
+            <Link href="/dealers">Dealers</Link>
+            <Link href="/image-credits">Image credits</Link>
+        </div>
+        <div>
+            <h3>Popular cars</h3>
+            {['Toyota', 'BMW', 'Ford', 'Nissan'].map(m => <Link key={m} href={'/listings?make=' + m}>{m}</Link>)}
+        </div>
+        <div>
+            <h3>Newsletter</h3>
+            <p>Get the latest automotive news.</p>
+            <form className="newsletter" onSubmit={e => { e.preventDefault(); setSub(true) }}>
+                <input type="email" required placeholder="Email address" aria-label="Email address" />
+                <button aria-label="Subscribe">
+                    <ArrowUpRight size={22} />
+                </button>
+            </form>
+            {sub && <small>Demo subscription received locally.</small>}
+        </div>
+    </div>
+    <div className="container footer-bottom">
+        © {new Date().getFullYear()} AutoDeal-inspired demo.
+        <span>Find your next drive.</span>
+    </div>
+</footer> }
