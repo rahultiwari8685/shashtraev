@@ -1,0 +1,11 @@
+import data from './cms-defaults.json';
+export type Section={id:string;active:boolean;title:string;subtitle:string};
+export type Item={id:string;active:boolean;title:string;text:string;image:string;href:string;button:string};
+export type Service=Item&{icon:string};
+export type Testimonial={id:string;active:boolean;name:string;role:string;text:string;image:string};
+export type Page={id:string;active:boolean;slug:string;title:string;text:string;image:string;seoTitle:string;seoDescription:string};
+export type NavLink={id:string;active:boolean;label:string;href:string};
+export type Social={id:string;active:boolean;platform:string;href:string};
+export type Settings={name:string;tagline:string;logo:string;favicon:string;email:string;phone:string;address:string;footerText:string;copyright:string;replaceHeaderLinks:boolean;replaceFooterLinks:boolean;footerHeading:string;footerTagline:string;headerLinks:NavLink[];footerLinks:NavLink[];social:Social[];seoTitle:string;seoDescription:string;seoImage:string};
+export type Content={sections:Section[];sliders:Item[];services:Service[];benefits:Service[];testimonials:Testimonial[];advertisements:Item[];pages:Page[];settings:Settings};
+export const defaults:Content=data as Content;

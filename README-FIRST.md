@@ -1,0 +1,2 @@
+# Reference full project — Phase 5
+This is a reconstructed complete source snapshot using the earlier Phase 1–3 archives, Phase 4 integration, and Phase 5 CMS. It is NOT a clone of your current repository; local and GitHub customizations may differ. Do not overwrite the live checkout with it. Use the separate CMS update ZIP and its guarded updater to preserve your actual source and branding. See DEPLOYMENT.md for the real update procedure. No secrets included. Full builds and live MongoDB tests are pending.

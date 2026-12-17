@@ -1,0 +1,185 @@
+{
+  "sections": [
+    {
+      "id": "hero",
+      "title": "",
+      "active": true,
+      "subtitle": ""
+    },
+    {
+      "id": "search",
+      "title": "",
+      "active": true,
+      "subtitle": ""
+    },
+    {
+      "id": "used",
+      "title": "Used Cars By Body Type",
+      "active": true,
+      "subtitle": ""
+    },
+    {
+      "id": "brands",
+      "title": "What would you like to find?",
+      "active": true,
+      "subtitle": ""
+    },
+    {
+      "id": "loan",
+      "title": "Auto Loan Calculator",
+      "active": true,
+      "subtitle": "Estimate your monthly payments before you choose your next vehicle."
+    },
+    {
+      "id": "services",
+      "title": "Find your dream car, easily and quickly",
+      "active": true,
+      "subtitle": "Explore vehicles from leading brands and make your next move with confidence."
+    },
+    {
+      "id": "recommended",
+      "title": "Recommended Used Cars For You",
+      "active": true,
+      "subtitle": ""
+    },
+    {
+      "id": "categories",
+      "title": "Search by body",
+      "active": true,
+      "subtitle": ""
+    },
+    {
+      "id": "blog",
+      "title": "Car reviews and buying advice",
+      "active": true,
+      "subtitle": ""
+    },
+    {
+      "id": "benefits",
+      "title": "",
+      "active": true,
+      "subtitle": ""
+    },
+    {
+      "id": "testimonials",
+      "title": "Customer testimonials",
+      "active": false,
+      "subtitle": ""
+    },
+    {
+      "id": "advertisements",
+      "title": "Featured offers",
+      "active": false,
+      "subtitle": ""
+    }
+  ],
+  "sliders": [],
+  "services": [
+    {
+      "id": "search",
+      "icon": "search",
+      "title": "Browse inventory",
+      "text": "Find the right car for your budget and lifestyle.",
+      "href": "/listings",
+      "active": true,
+      "image": "",
+      "button": "Learn more"
+    },
+    {
+      "id": "handshake",
+      "icon": "handshake",
+      "title": "Get an offer",
+      "text": "List your vehicle and start your next chapter.",
+      "href": "/add-listing",
+      "active": true,
+      "image": "",
+      "button": "Learn more"
+    },
+    {
+      "id": "wallet",
+      "icon": "wallet",
+      "title": "Apply for financing",
+      "text": "Explore your options and plan your purchase.",
+      "href": "/contact?subject=Financing",
+      "active": true,
+      "image": "",
+      "button": "Learn more"
+    },
+    {
+      "id": "wrench",
+      "icon": "wrench",
+      "title": "Expert service",
+      "text": "Connect with our team for vehicle assistance.",
+      "href": "/contact?subject=Service",
+      "active": true,
+      "image": "",
+      "button": "Learn more"
+    }
+  ],
+  "benefits": [
+    {
+      "id": "shield",
+      "icon": "shield",
+      "title": "Shop with confidence",
+      "text": "Transparent vehicle information",
+      "active": true,
+      "image": "",
+      "href": "",
+      "button": ""
+    },
+    {
+      "id": "car",
+      "icon": "car",
+      "title": "A wide selection",
+      "text": "Find a vehicle that fits",
+      "active": true,
+      "image": "",
+      "href": "",
+      "button": ""
+    },
+    {
+      "id": "pin",
+      "icon": "pin",
+      "title": "Connect with dealers",
+      "text": "Explore your local options",
+      "active": true,
+      "image": "",
+      "href": "",
+      "button": ""
+    },
+    {
+      "id": "arrow",
+      "icon": "arrow",
+      "title": "Compare easily",
+      "text": "Make an informed choice",
+      "active": true,
+      "image": "",
+      "href": "",
+      "button": ""
+    }
+  ],
+  "testimonials": [],
+  "advertisements": [],
+  "pages": [],
+  "settings": {
+    "name": "ShashtraEV",
+    "tagline": "YOUR NEXT DRIVE",
+    "logo": "",
+    "favicon": "",
+    "email": "",
+    "phone": "",
+    "address": "",
+    "footerText": "Discover a better way to buy and sell your next car.",
+    "copyright": "",
+    "replaceHeaderLinks": false,
+    "replaceFooterLinks": false,
+    "footerHeading": "",
+    "footerTagline": "Find your next drive.",
+    "headerLinks": [],
+    "footerLinks": [],
+    "social": [],
+    "seoTitle": "ShashtraEV | Find your next drive",
+    "seoDescription": "Explore new and used vehicles, compare cars and estimate financing.",
+    "seoImage": ""
+  }
+}
