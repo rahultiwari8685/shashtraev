@@ -277,6 +277,8 @@ bookingSchema.index(
 );
 bookingSchema.index({ customer: 1, createdAt: -1 });
 export const Booking = model("Booking", bookingSchema);
+
+
 export const Enquiry = model(
   "Enquiry",
   new Schema(
@@ -338,6 +340,39 @@ export const Blog = model(
     opts,
   ),
 );
+
+
+
+// export const models = [
+//   User,
+//   Vehicle,
+//   Booking,
+//   Enquiry,
+//   Favorite,
+//   Review,
+//   Brand,
+//   Category,
+//   Blog,
+// ];
+
+
+
+
+
+// export function carDTO(v) {
+//   const { _id, slug, ...rest } =
+//     v.toObject ? v.toObject() : v;
+
+//   delete rest.owner;
+
+//   return {
+//     id: slug,
+//     ...rest,
+//     currency: rest.currency ?? "USD",
+//   };
+// }
+
+
 export const models = [
   User,
   Vehicle,
@@ -350,19 +385,7 @@ export const models = [
   Blog,
 ];
 
-
-
-// export function userDTO(u) {
-//   return {
-//     id: String(u._id),
-//     name: u.name,
-//     email: u.email,
-//     role: u.role,
-//     active: u.active,
-//     createdAt: u.createdAt,
-//   };
-// }
-
+// Vehicle response DTO
 export function carDTO(v) {
   const { _id, slug, ...rest } =
     v.toObject ? v.toObject() : v;
@@ -373,5 +396,17 @@ export function carDTO(v) {
     id: slug,
     ...rest,
     currency: rest.currency ?? "USD",
+  };
+}
+
+// User response DTO
+export function userDTO(u) {
+  return {
+    id: String(u._id),
+    name: u.name,
+    email: u.email,
+    role: u.role,
+    active: u.active,
+    createdAt: u.createdAt,
   };
 }
