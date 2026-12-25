@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { type Car, money } from "@/lib/data";
 import { useStore } from "./store";
+
 export function Photo({
   src,
   alt,
@@ -42,6 +43,7 @@ export function Photo({
     />
   );
 }
+
 export function CarCard({ car }: { car: Car }) {
   const { saved, compare, toggleSaved, toggleCompare } = useStore();
   return (
@@ -117,6 +119,7 @@ export function CarCard({ car }: { car: Car }) {
     </article>
   );
 }
+
 export function CarGrid({ cars }: { cars: Car[] }) {
   return cars.length ? (
     <div className="car-grid">
@@ -135,6 +138,7 @@ export function CarGrid({ cars }: { cars: Car[] }) {
     </div>
   );
 }
+
 export function Field({
   label,
   children,
@@ -149,6 +153,7 @@ export function Field({
     </label>
   );
 }
+
 export function Select({
   value,
   onChange,
@@ -169,6 +174,7 @@ export function Select({
     </select>
   );
 }
+
 export function SearchPanel() {
   const { publishedInventory: inventory, categories, brands } = useStore();
   const router = useRouter();
@@ -176,7 +182,6 @@ export function SearchPanel() {
   const [make, setMake] = useState("");
   const [model, setModel] = useState("");
   const [body, setBody] = useState("");
-  const [doors, setDoors] = useState("");
   const [fuel, setFuel] = useState("");
   const [max, setMax] = useState("");
   const [min, setMin] = useState("");
@@ -212,7 +217,6 @@ export function SearchPanel() {
             make,
             model,
             body,
-            doors,
             fuel,
             max,
             min,
@@ -256,12 +260,13 @@ export function SearchPanel() {
               placeholder="Any model"
             />
           </Field>
-          <Field label="Door">
-            <Select
-              value={doors}
-              onChange={setDoors}
-              options={["2", "4", "5"]}
-              placeholder="Any doors"
+          <Field label="Maximum Price (₹)">
+            <input
+              type="number"
+              min="0"
+              placeholder="Any price"
+              value={max}
+              onChange={(e) => setMax(e.target.value)}
             />
           </Field>
           <Field label="Body">
@@ -348,7 +353,6 @@ export function SearchPanel() {
                 setMake("");
                 setModel("");
                 setBody("");
-                setDoors("");
                 setFuel("");
                 setMax("");
                 setMin("");

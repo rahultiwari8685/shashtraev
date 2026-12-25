@@ -115,7 +115,6 @@ export function Listings() {
                 ]),
               ],
             },
-            { k: "doors", label: "Doors", options: ["2", "4", "5"] },
             {
               k: "fuel",
               label: "Fuel type",
@@ -332,7 +331,7 @@ export function Detail({ id }: { id: string }) {
                 Mileage: c.km.toLocaleString() + " km",
                 Fuel: c.fuel,
                 Transmission: c.gear,
-                Doors: c.doors,
+              
                 Condition: c.condition,
               }).map(([k, v]) => (
                 <div key={k}>
