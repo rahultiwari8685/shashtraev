@@ -422,7 +422,7 @@ export function ComparePage() {
   return (
     <div className="container page">
       <Breadcrumb title="Compare" />
-      <h1>Compare cars</h1>
+      <h1>Compare EV</h1>
       <p className="muted">Select up to three vehicles from the listings.</p>
       {cars.length ? (
         <div className="table-scroll">
@@ -472,11 +472,11 @@ export function ComparePage() {
       ) : (
         <div className="empty">
           <CarFront size={40} />
-          <h3>No cars selected</h3>
+          <h3>No EV selected</h3>
         </div>
       )}
       <Link className="btn primary" href="/listings">
-        Browse cars
+        Browse EVs
       </Link>
     </div>
   );

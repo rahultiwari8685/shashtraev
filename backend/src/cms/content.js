@@ -126,7 +126,7 @@ export const defaults = {
     social: [],
     seoTitle: "ShashtraEV | Find your next drive",
     seoDescription:
-      "Explore new and used vehicles, compare cars and estimate financing.",
+      "Explore new and used vehicles, Compare EV and estimate financing.",
     seoImage: "",
   },
 };

@@ -59,7 +59,7 @@ const navGroups = [
       ["Listing list", "/listings?view=list"],
       ["New EVss", "/listings?condition=New"],
       ["Used EVss", "/listings?condition=Used"],
-      ["Compare cars", "/compare"],
+      ["Compare EV", "/compare"],
     ],
   },
   // {
@@ -201,7 +201,7 @@ export function Header() {
           <Link
             className="icon count-icon"
             href="/compare"
-            aria-label="Compare cars"
+            aria-label="Compare EV"
             onClick={close}
           >
             <GitCompareArrows size={20} />
@@ -284,9 +284,9 @@ export function Footer() {
               <Link href="/about">About us</Link>
               <Link href="/contact">Contact us</Link>
               <Link href="/faq">FAQs</Link>
-              <Link href="/blog">Car news</Link>
-              <Link href="/dealers">Dealers</Link>
-              <Link href="/image-credits">Image credits</Link>
+              <Link href="/blog">EV news</Link>
+              {/* <Link href="/dealers">Dealers</Link>
+              <Link href="/image-credits">Image credits</Link> */}
             </>
           )}
           {settings.footerLinks.map((x) => (
@@ -296,12 +296,24 @@ export function Footer() {
           ))}
         </div>
         <div>
-          <h3>Popular cars</h3>
-          {["Toyota", "BMW", "Ford", "Nissan"].map((m) => (
-            <Link key={m} href={"/listings?make=" + m}>
-              {m}
+          <h3>Explore Electric Vehicles</h3>
+
+          {["Electric Scooter", "E-Rickshaw"].map((type) => (
+            <Link
+              key={type}
+              href={"/listings?body=" + encodeURIComponent(type)}
+            >
+              {type}
             </Link>
           ))}
+
+          <Link href="/listings?condition=New">
+            New Electric Vehicles
+          </Link>
+
+          <Link href="/listings">
+            View All Vehicles
+          </Link>
         </div>
         <div>
           <h3>Newsletter</h3>
