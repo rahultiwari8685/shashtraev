@@ -1,8 +1,22 @@
+export const vehicleStates = [
+  "pending",
+  "published",
+  "rejected",
+  "archived",
+];
 
-export const vehicleStates = ["pending", "published", "rejected", "archived"];
 export const reviewStates = ["pending", "published", "rejected"];
+
 export const enquiryStates = ["new", "read", "closed"];
-export const bookingStates = ["pending", "confirmed", "cancelled", "completed"];
+
+export const bookingStates = [
+  "pending",
+  "confirmed",
+  "cancelled",
+  "completed",
+];
+
+// Currency formatting
 
 export const money = (n, c = "USD") => {
   const currency = c === "INR" ? "INR" : "USD";
@@ -12,58 +26,54 @@ export const money = (n, c = "USD") => {
     {
       style: "currency",
       currency,
-    },
+    }
   ).format(Number(n) || 0);
 };
 
-export const pretty = (s) =>
-    String(s ?? "")
-        .replaceAll("_", " ")
-        .replace(/^./, (c) => c.toUpperCase());
-export const dateText = (s) =>
-    s
-        ? new Date(s).toLocaleDateString("en-US", {
-            month: "short",
-            day: "numeric",
-            year: "numeric",
-            ...(String(s).length === 10 ? { timeZone: "UTC" } : {}),
-        })
-        : "—";
-export const bookingActions = (
-    r,
-    today = new Date().toISOString().slice(0, 10),
-) =>
-    r.status === "pending"
-        ? ["confirmed", "cancelled"]
-        : r.status === "confirmed"
-            ? r.endDate <= today
-                ? ["completed", "cancelled"]
-                : ["cancelled"]
-            : [];
-// export const initialVehicle = {
-//     make: "",
-//     model: "",
-//     year: new Date().getFullYear(),
-//     body: "SUV",
-//     price: "",
-//     km: 0,
-//     fuel: "Petrol",
-//     gear: "Automatic",
-//     condition: "Used",
-//     doors: 4,
-//     photo: "",
-//     images: "",
-//     description: "",
-//     listingType: "sale",
-//     dailyRate: 0,
-// };
+// Text formatting
 
+export const pretty = (s) =>
+  String(s ?? "")
+    .replaceAll("_", " ")
+    .replace(/^./, (c) => c.toUpperCase());
+
+// Date formatting
+
+export const dateText = (s) =>
+  s
+    ? new Date(s).toLocaleDateString("en-US", {
+        month: "short",
+        day: "numeric",
+        year: "numeric",
+        ...(String(s).length === 10
+          ? { timeZone: "UTC" }
+          : {}),
+      })
+    : "—";
+
+// Booking status transitions
+
+export const bookingActions = (
+  r,
+  today = new Date().toISOString().slice(0, 10)
+) =>
+  r.status === "pending"
+    ? ["confirmed", "cancelled"]
+    : r.status === "confirmed"
+      ? r.endDate <= today
+        ? ["completed", "cancelled"]
+        : ["cancelled"]
+      : [];
+
+// Normalize vehicle body type
 
 const normalizedBody = (body) =>
   String(body || "")
     .trim()
     .toLowerCase()
     .replace(/[\s_-]+/g, "");
+
+// Identify two-wheelers
 
 export const isTwoWheeler = (body) =>
   [
@@ -85,6 +95,8 @@ export const isTwoWheeler = (body) =>
     "2wheeler",
   ].includes(normalizedBody(body));
 
+// Identify three-wheelers
+
 export const isThreeWheeler = (body) =>
   [
     "erickshaw",
@@ -93,6 +105,8 @@ export const isThreeWheeler = (body) =>
     "threewheeler",
     "3wheeler",
   ].includes(normalizedBody(body));
+
+// Default vehicle form
 
 export const initialVehicle = {
   make: "",
@@ -109,6 +123,8 @@ export const initialVehicle = {
   condition: "New",
   doors: 0,
 
+  // Electric vehicle specifications
+
   batteryCapacityKWh: "",
   batteryType: "",
   motorPowerKW: "",
@@ -122,12 +138,16 @@ export const initialVehicle = {
   emiAvailable: "",
   emiMonthly: "",
 
+  // Images and listing information
+
   photo: "",
   images: "",
   description: "",
   listingType: "sale",
   dailyRate: 0,
 };
+
+// Prepare vehicle form for creating or editing listings
 
 export function vehicleForm(v) {
   const record = v || {};
@@ -138,12 +158,10 @@ export function vehicleForm(v) {
     ...Object.fromEntries(
       Object.keys(initialVehicle)
         .filter((k) => record[k] !== undefined)
-        .map((k) => [k, record[k]]),
+        .map((k) => [k, record[k]])
     ),
 
-    currency: v
-      ? (record.currency ?? "USD")
-      : "INR",
+    currency: v ? (record.currency ?? "USD") : "INR",
 
     doors: isTwoWheeler(record.body)
       ? 0
@@ -169,6 +187,8 @@ export function vehicleForm(v) {
   };
 }
 
+// Required number validation
+
 function number(
   v,
   key,
@@ -176,7 +196,7 @@ function number(
     integer = false,
     min = 0,
     max = 100000000,
-  } = {},
+  } = {}
 ) {
   if (
     v == null ||
@@ -189,12 +209,14 @@ function number(
     throw new Error(
       `${key} must be ${
         integer ? "a whole number" : "a number"
-      } between ${min} and ${max}.`,
+      } between ${min} and ${max}.`
     );
   }
 
   return Number(v);
 }
+
+// Optional number validation
 
 function optionalNumber(v, key, options = {}) {
   if (v == null || String(v).trim() === "") {
@@ -204,25 +226,39 @@ function optionalNumber(v, key, options = {}) {
   return number(v, key, options);
 }
 
+// Optional text validation
+
 function optionalText(v, key, max = 200) {
   const value = String(v ?? "").trim();
 
   if (value.length > max) {
     throw new Error(
-      `${key} must not exceed ${max} characters.`,
+      `${key} must not exceed ${max} characters.`
     );
   }
 
   return value || null;
 }
 
+// Optional boolean validation
+
 function optionalBoolean(v, key) {
-  if (v === true || v === "true") return true;
-  if (v === false || v === "false") return false;
-  if (v == null || v === "") return null;
+  if (v === true || v === "true") {
+    return true;
+  }
+
+  if (v === false || v === "false") {
+    return false;
+  }
+
+  if (v == null || v === "") {
+    return null;
+  }
 
   throw new Error(`${key} must be Yes or No.`);
 }
+
+// Image URL validation
 
 function imageUrl(s) {
   s = String(s ?? "").trim();
@@ -247,9 +283,12 @@ function imageUrl(s) {
   return s;
 }
 
+// Validate and prepare vehicle API payload
+
 export function vehiclePayload(f) {
   const p = {};
 
+  // Required vehicle information
 
   for (const k of [
     "make",
@@ -262,10 +301,12 @@ export function vehiclePayload(f) {
 
     if (!p[k] || p[k].length > 100) {
       throw new Error(
-        `${pretty(k)} must have 1–100 characters.`,
+        `${pretty(k)} must have 1–100 characters.`
       );
     }
   }
+
+  // Manufacturing year
 
   p.year = number(f.year, "Year", {
     integer: true,
@@ -273,18 +314,26 @@ export function vehiclePayload(f) {
     max: new Date().getUTCFullYear() + 2,
   });
 
+  // Currency
+
   p.currency = f.currency;
 
   if (!["INR", "USD"].includes(p.currency)) {
     throw new Error("Invalid currency.");
   }
 
+  // Vehicle price
+
   p.price = number(f.price, "Price");
+
+  // Vehicle mileage
 
   p.km = number(f.km, "Mileage", {
     integer: true,
     max: 10000000,
   });
+
+  // Number of doors
 
   if (isTwoWheeler(p.body)) {
     p.doors = 0;
@@ -302,6 +351,8 @@ export function vehiclePayload(f) {
     });
   }
 
+  // Rental information
+
   p.dailyRate = number(f.dailyRate, "Daily rate");
 
   p.condition = f.condition;
@@ -314,13 +365,16 @@ export function vehiclePayload(f) {
     throw new Error("Invalid condition or listing type.");
   }
 
-  if (p.listingType !== "sale" && p.dailyRate <= 0) {
+  if (
+    p.listingType !== "sale" &&
+    p.dailyRate <= 0
+  ) {
     throw new Error(
-      "Rental listings require a positive daily rate.",
+      "Rental listings require a positive daily rate."
     );
   }
 
-  // EV specifications
+  // Electric vehicle specifications
 
   for (const [key, label] of [
     ["batteryCapacityKWh", "Battery capacity"],
@@ -334,21 +388,27 @@ export function vehiclePayload(f) {
     });
   }
 
+  // Battery type
+
   p.batteryType = optionalText(
     f.batteryType,
     "Battery type",
-    100,
+    100
   );
+
+  // Warranty information
 
   p.batteryWarranty = optionalText(
     f.batteryWarranty,
-    "Battery warranty",
+    "Battery warranty"
   );
 
   p.vehicleWarranty = optionalText(
     f.vehicleWarranty,
-    "Vehicle warranty",
+    "Vehicle warranty"
   );
+
+  // Available colors
 
   p.colors = String(f.colors || "")
     .split(",")
@@ -362,47 +422,59 @@ export function vehiclePayload(f) {
     p.colors.some((s) => s.length > 50)
   ) {
     throw new Error(
-      "Maximum 30 colours, with 50 characters per colour.",
+      "Maximum 30 colours, with 50 characters per colour."
     );
   }
 
+  // Registration information
+
   p.registrationRequired = optionalBoolean(
     f.registrationRequired,
-    "Registration required",
+    "Registration required"
   );
+
+  // EMI information
 
   p.emiAvailable = optionalBoolean(
     f.emiAvailable,
-    "EMI availability",
+    "EMI availability"
   );
 
   p.emiMonthly = optionalNumber(
     f.emiMonthly,
-    "Monthly EMI",
+    "Monthly EMI"
   );
 
-  for (const k of ["price", "dailyRate", "emiMonthly"]) {
+  // Price precision validation
+
+  for (const k of [
+    "price",
+    "dailyRate",
+    "emiMonthly",
+  ]) {
     if (
       p[k] != null &&
       Math.abs(
-        p[k] * 100 - Math.round(p[k] * 100),
+        p[k] * 100 - Math.round(p[k] * 100)
       ) > 0.00001
     ) {
       throw new Error(
-        "Prices support up to two decimal places.",
+        "Prices support up to two decimal places."
       );
     }
   }
 
-  // Image validation
+  // Main vehicle image
 
   if (!String(f.photo || "").trim()) {
     throw new Error(
-      "Please upload a main vehicle image.",
+      "Please upload a main vehicle image."
     );
   }
 
   p.photo = imageUrl(f.photo);
+
+  // Gallery images
 
   p.images = [
     ...new Set(
@@ -410,7 +482,7 @@ export function vehiclePayload(f) {
         .split(/\r?\n/)
         .map((s) => s.trim())
         .filter(Boolean)
-        .map(imageUrl),
+        .map(imageUrl)
     ),
   ];
 
@@ -418,7 +490,11 @@ export function vehiclePayload(f) {
     throw new Error("Maximum 20 gallery images.");
   }
 
-  p.description = String(f.description || "").trim();
+  // Vehicle description
+
+  p.description = String(
+    f.description || ""
+  ).trim();
 
   if (p.description.length > 10000) {
     throw new Error("Description too long.");
@@ -427,113 +503,73 @@ export function vehiclePayload(f) {
   return p;
 }
 
+// Brand and category payload
 
-export function vehicleForm(v = {}) {
-    return {
-        ...initialVehicle,
-        ...Object.fromEntries(
-            Object.keys(initialVehicle)
-                .filter((k) => v[k] !== undefined)
-                .map((k) => [k, v[k]]),
-        ),
-        images: (v.images || []).join("\n"),
-    };
-}
-function number(v, key, { integer = false, min = 0, max = 100000000 } = {}) {
-    if (
-        String(v).trim() === "" ||
-        !Number.isFinite(Number(v)) ||
-        Number(v) < min ||
-        Number(v) > max ||
-        (integer && !Number.isInteger(Number(v)))
-    )
-        throw new Error(
-            `${key} must be ${integer ? "a whole number" : "a number"} between ${min} and ${max}.`,
-        );
-    return Number(v);
-}
-function imageUrl(s) {
-    s = String(s).trim();
-    let u;
-    try {
-        u = new URL(s);
-    } catch {
-        throw new Error("Enter a valid HTTP(S) image URL.");
-    }
-    if (
-        !["https:", "http:"].includes(u.protocol) ||
-        u.username ||
-        u.password ||
-        s.length > 2048
-    )
-        throw new Error("Enter a valid HTTP(S) image URL.");
-    return s;
-}
-export function vehiclePayload(f) {
-    const p = {};
-    for (const k of ["make", "model", "body", "fuel", "gear"]) {
-        p[k] = String(f[k] || "").trim();
-        if (!p[k] || p[k].length > 100)
-            throw new Error(`${pretty(k)} must have 1–100 characters.`);
-    }
-    p.year = number(f.year, "Year", {
-        integer: true,
-        min: 1886,
-        max: new Date().getUTCFullYear() + 2,
-    });
-    p.price = number(f.price, "Price");
-    p.km = number(f.km, "Mileage", { integer: true, max: 10000000 });
-    p.doors = number(f.doors, "Doors", { integer: true, min: 1, max: 10 });
-    p.dailyRate = number(f.dailyRate, "Daily rate");
-    for (const k of ["price", "dailyRate"])
-        if (Math.abs(p[k] * 100 - Math.round(p[k] * 100)) > 0.00001)
-            throw new Error("Prices support up to two decimal places.");
-    p.condition = f.condition;
-    p.listingType = f.listingType;
-    if (
-        !["New", "Used"].includes(p.condition) ||
-        !["sale", "rental", "both"].includes(p.listingType)
-    )
-        throw new Error("Invalid condition or listing type.");
-    if (p.listingType !== "sale" && p.dailyRate <= 0)
-        throw new Error("Rental listings require a positive daily rate.");
-    p.photo = imageUrl(f.photo);
-    p.images = String(f.images || "")
-        .split(/\r?\n/)
-        .map((s) => s.trim())
-        .filter(Boolean)
-        .map(imageUrl);
-    if (p.images.length > 20) throw new Error("Maximum 20 gallery images.");
-    p.description = String(f.description || "").trim();
-    if (p.description.length > 10000) throw new Error("Description too long.");
-    return p;
-}
 export function taxonomyPayload(f) {
-    const name = f.name.trim(),
-        slug = f.slug.trim();
-    if (!name || name.length > 100)
-        throw new Error("Name must have 1–100 characters.");
-    if (slug && (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || slug.length > 140))
-        throw new Error(
-            "Use lowercase letters, numbers and single hyphens for the slug.",
-        );
-    return { name, ...(slug ? { slug } : {}) };
+  const name = f.name.trim();
+  const slug = f.slug.trim();
+
+  if (!name || name.length > 100) {
+    throw new Error(
+      "Name must have 1–100 characters."
+    );
+  }
+
+  if (
+    slug &&
+    (
+      !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) ||
+      slug.length > 140
+    )
+  ) {
+    throw new Error(
+      "Use lowercase letters, numbers and single hyphens for the slug."
+    );
+  }
+
+  return {
+    name,
+    ...(slug ? { slug } : {}),
+  };
 }
+
+// Blog and article payload
+
 export function articlePayload(f) {
-    const title = f.title.trim(),
-        text = f.text.trim(),
-        slug = f.slug.trim();
-    if (!title || title.length > 200 || !text || text.length > 30000)
-        throw new Error(
-            "Title and article text are required (max 200 and 30,000 characters).",
-        );
-    if (slug && (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || slug.length > 140))
-        throw new Error("Invalid slug.");
-    return {
-        title,
-        text,
-        status: f.status,
-        ...(slug ? { slug } : {}),
-        ...(f.photo.trim() ? { photo: imageUrl(f.photo) } : {}),
-    };
+  const title = f.title.trim();
+  const text = f.text.trim();
+  const slug = f.slug.trim();
+
+  if (
+    !title ||
+    title.length > 200 ||
+    !text ||
+    text.length > 30000
+  ) {
+    throw new Error(
+      "Title and article text are required (max 200 and 30,000 characters)."
+    );
+  }
+
+  if (
+    slug &&
+    (
+      !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) ||
+      slug.length > 140
+    )
+  ) {
+    throw new Error("Invalid slug.");
+  }
+
+  return {
+    title,
+    text,
+    status: f.status,
+
+    ...(slug ? { slug } : {}),
+
+    ...(f.photo.trim()
+      ? { photo: imageUrl(f.photo) }
+      : {}),
+  };
 }
