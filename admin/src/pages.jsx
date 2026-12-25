@@ -86,7 +86,7 @@ const short = (s, n = 85) =>
 //     max: new Date().getUTCFullYear() + 2,
 //     step: 1,
 //   },
-//   { name: "body", label: "Body type", required: true, maxLength: 100 },
+//   { name: "body", label: "Vehicle Type", required: true, maxLength: 100 },
 //   {
 //     name: "price",
 //     label: "Sale price (USD)",
@@ -591,7 +591,7 @@ const config = {
   },
   categories: {
     title: "Categories",
-    desc: "Manage vehicle body types and listing categories.",
+    desc: "Manage vehicle Vehicle Types and listing categories.",
     path: "/categories",
     add: "Add category",
   },

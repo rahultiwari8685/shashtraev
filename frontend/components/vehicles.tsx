@@ -112,7 +112,7 @@ export function CarCard({ car }: { car: Car }) {
             {car.dealer}
           </span>
           <Link href={"/listings/" + car.id}>
-            View car <ArrowUpRight size={15} />
+            View Details <ArrowUpRight size={15} />
           </Link>
         </div>
       </div>
@@ -131,7 +131,7 @@ export function CarGrid({ cars }: { cars: Car[] }) {
     <div className="empty">
       <CarFront size={40} />
       <h3>No matching vehicles</h3>
-      <p>Try changing your filters or browse all cars.</p>
+      <p>Try changing your filters or browse All EVss.</p>
       <Link className="btn primary" href="/listings">
         Browse inventory
       </Link>
@@ -193,9 +193,9 @@ export function SearchPanel() {
     <div className="search-wrap container">
       <div className="search-tabs">
         {[
-          ["", "All Car"],
-          ["New", "New Car"],
-          ["Used", "Used Car"],
+          ["", "All EVs"],
+          ["New", "New EVs"],
+          ["Used", "Used EVs"],
         ].map(([v, l]) => (
           <button
             key={l}
@@ -292,7 +292,7 @@ export function SearchPanel() {
             <SlidersHorizontal size={23} />
           </button>
           <button className="btn primary search-submit">
-            <Search size={19} /> Find cars
+            <Search size={19} /> Find EVs
           </button>
         </div>
         {advanced && (

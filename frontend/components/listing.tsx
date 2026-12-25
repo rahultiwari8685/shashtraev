@@ -107,7 +107,7 @@ export function Listings() {
             },
             {
               k: "body",
-              label: "Body type",
+              label: "Vehicle Type",
               options: [
                 ...new Set([
                   ...categories.map((c) => c.name),

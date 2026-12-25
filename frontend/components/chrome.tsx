@@ -57,8 +57,8 @@ const navGroups = [
     items: [
       ["Listing grid", "/listings"],
       ["Listing list", "/listings?view=list"],
-      ["New cars", "/listings?condition=New"],
-      ["Used cars", "/listings?condition=Used"],
+      ["New EVss", "/listings?condition=New"],
+      ["Used EVss", "/listings?condition=Used"],
       ["Compare cars", "/compare"],
     ],
   },

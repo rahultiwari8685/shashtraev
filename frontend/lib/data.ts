@@ -176,7 +176,7 @@ export const bodies = [
 export const articles = [
     {
         id: "used-car-guide",
-        title: "What to check before buying a used car",
+        title: "What to check before buying a Used EVs",
         photo: photo(0),
         text: "Start with the service history, check the bodywork, inspect the tyres and arrange an independent mechanical inspection. Compare the asking price with similar vehicles before making an offer.",
     },

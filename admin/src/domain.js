@@ -65,7 +65,7 @@ export const bookingActions = (
         : ["cancelled"]
       : [];
 
-// Normalize vehicle body type
+// Normalize vehicle Vehicle Type
 
 const normalizedBody = (body) =>
   String(body || "")

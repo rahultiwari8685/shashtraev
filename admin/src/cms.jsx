@@ -56,7 +56,7 @@ const sectionNames = {
   loan: "Loan calculator",
   services: "Services",
   recommended: "Recommended vehicles",
-  categories: "Body types",
+  categories: "Vehicle Types",
   blog: "Blog posts",
   benefits: "Benefits",
   testimonials: "Testimonials",

@@ -190,7 +190,7 @@ const [price, setPrice] = useState(84999);
       <div className="container loan-grid">
         <div>
           <div className="eyebrow">FINANCE YOUR NEXT DRIVE</div>
-          <h2>{section?.title || "Auto Loan Calculator"}</h2>
+          <h2>{section?.title || "EV Loan Calculator"}</h2>
           <p>
             {section?.subtitle ||
               "Estimate your monthly payments before you choose your next vehicle."}
