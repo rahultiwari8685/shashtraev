@@ -299,7 +299,7 @@ export function SearchPanel() {
                 options={["Petrol", "Diesel", "Hybrid", "Electric"]}
               />
             </Field>
-            <Field label="Maximum price ($)">
+            <Field label="Maximum price (₹)">
               <input
                 type="number"
                 min="0"
@@ -308,7 +308,7 @@ export function SearchPanel() {
                 onChange={(e) => setMax(e.target.value)}
               />
             </Field>
-            <Field label="Minimum price ($)">
+            <Field label="Minimum price (₹)">
               <input
                 type="number"
                 min="0"

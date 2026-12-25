@@ -145,7 +145,7 @@ export function Listings() {
               />
             </Field>
           ))}
-          <Field label="Maximum price ($)">
+          <Field label="Maximum price (₹)">
             <input
               type="number"
               min="0"
@@ -155,7 +155,7 @@ export function Listings() {
             />
           </Field>
           {[
-            { k: "min", label: "Minimum price ($)" },
+            { k: "min", label: "Minimum price (₹)" },
             { k: "year", label: "Minimum year" },
             { k: "km", label: "Maximum mileage (km)" },
           ].map((f) => (
@@ -522,7 +522,7 @@ export function AddListing() {
             ["make", "Make", "text"],
             ["model", "Model", "text"],
             ["year", "Year", "number"],
-            ["price", "Price ($)", "number"],
+            ["price", "Price (₹)", "number"],
             ["km", "Mileage (km)", "number"],
             ["dealer", "Seller name", "text"],
           ].map(([key, label, type]) => (

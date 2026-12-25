@@ -176,7 +176,7 @@ export function Hero({ section }: { section?: Section } = {}) {
   );
 }
 export function LoanCalculator({ section }: { section?: Section } = {}) {
-  const [price, setPrice] = useState(35000);
+const [price, setPrice] = useState(84999);
   const [down, setDown] = useState(20);
   const [rate, setRate] = useState(6);
   const [term, setTerm] = useState(60);
@@ -196,7 +196,7 @@ export function LoanCalculator({ section }: { section?: Section } = {}) {
               "Estimate your monthly payments before you choose your next vehicle."}
           </p>
           <div className="loan-inputs">
-            <Field label="Total price ($)">
+        <Field label="Total price (₹)">
               <input
                 type="number"
                 min="0"
