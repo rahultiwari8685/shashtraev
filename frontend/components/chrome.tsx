@@ -34,7 +34,7 @@ export function Logo() {
   if (settings.name !== "ShashtraEV" || settings.tagline !== "YOUR NEXT DRIVE")
     return (
       <Link href="/" className="logo">
-        <CarFront size={38} strokeWidth={2.2} />
+        {/* <CarFront size={38} strokeWidth={2.2} /> */}
         <span>
           {settings.name}
           <small>{settings.tagline}</small>
@@ -43,7 +43,7 @@ export function Logo() {
     );
   return (
     <Link href="/" className="logo">
-      <CarFront size={38} strokeWidth={2.2} />
+      {/* <CarFront size={38} strokeWidth={2.2} /> */}
       <span>
         shashtra<span>EV</span>
         <small>YOUR NEXT DRIVE</small>
