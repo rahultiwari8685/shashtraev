@@ -53,7 +53,7 @@ export function Logo() {
 }
 const navGroups = [
   {
-    label: "Listing Car",
+    label: "Listing EV",
     items: [
       ["Listing grid", "/listings"],
       ["Listing list", "/listings?view=list"],
@@ -62,17 +62,17 @@ const navGroups = [
       ["Compare cars", "/compare"],
     ],
   },
-  {
-    label: "Page",
-    items: [
-      ["About us", "/about"],
-      ["FAQs", "/faq"],
-      ["Pricing", "/pricing"],
-      ["Dealer listing", "/dealers"],
-      ["Sale agents", "/agents"],
-      ["Dashboard", "/dashboard"],
-    ],
-  },
+  // {
+  //   label: "Page",
+  //   items: [
+  //     ["About us", "/about"],
+  //     ["FAQs", "/faq"],
+  //     ["Pricing", "/pricing"],
+  //     ["Dealer listing", "/dealers"],
+  //     ["Sale agents", "/agents"],
+  //     ["Dashboard", "/dashboard"],
+  //   ],
+  // },
   {
     label: "Blog",
     items: [
@@ -168,14 +168,14 @@ export function Header() {
               {x.label}
             </Link>
           ))}
-          <div className="mobile-extra">
+          {/* <div className="mobile-extra">
             <Link href="/dashboard" onClick={close}>
               My account
             </Link>
             <Link href="/add-listing" onClick={close}>
               Add listing
             </Link>
-          </div>
+          </div> */}
         </nav>
         <div className="nav-actions">
           <button
@@ -192,7 +192,7 @@ export function Header() {
           <Link
             className="icon count-icon"
             href="/favorites"
-            aria-label="Saved cars"
+            aria-label="Saved EVs"
             onClick={close}
           >
             <Heart size={20} />
@@ -207,7 +207,7 @@ export function Header() {
             <GitCompareArrows size={20} />
             {compare.length > 0 && <b>{compare.length}</b>}
           </Link>
-          <Link className="login-link" href="/dashboard" onClick={close}>
+          {/* <Link className="login-link" href="/dashboard" onClick={close}>
             <UserRound size={19} /> My account
           </Link>
           <Link
@@ -216,7 +216,7 @@ export function Header() {
             onClick={close}
           >
             <Plus size={18} /> Add listing
-          </Link>
+          </Link> */}
         </div>
       </div>
       {search && (
