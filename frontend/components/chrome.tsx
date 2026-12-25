@@ -57,8 +57,8 @@ const navGroups = [
     items: [
       ["Listing grid", "/listings"],
       ["Listing list", "/listings?view=list"],
-      ["New EVss", "/listings?condition=New"],
-      ["Used EVss", "/listings?condition=Used"],
+      ["New EV", "/listings?condition=New"],
+      ["Used EV", "/listings?condition=Used"],
       ["Compare EV", "/compare"],
     ],
   },
@@ -192,7 +192,7 @@ export function Header() {
           <Link
             className="icon count-icon"
             href="/favorites"
-            aria-label="Saved EVs"
+            aria-label="Saved EV"
             onClick={close}
           >
             <Heart size={20} />

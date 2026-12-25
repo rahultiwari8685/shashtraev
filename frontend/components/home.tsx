@@ -620,7 +620,7 @@ export default function Home() {
                       />
                       <b>{b}</b>
                       <small>
-                        {inventory.filter((c) => c.body === b).length} cars
+                        {inventory.filter((c) => c.body === b).length} EV
                       </small>
                     </Link>
                   ))}
