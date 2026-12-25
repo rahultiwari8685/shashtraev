@@ -349,11 +349,7 @@ export const models = [
   Category,
   Blog,
 ];
-export function carDTO(v) {
-  const { _id, slug, ...rest } = v.toObject ? v.toObject() : v;
-  delete rest.owner;
-  return { id: slug, ...rest };
-}
+
 
 
 // export function userDTO(u) {
