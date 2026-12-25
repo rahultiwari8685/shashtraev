@@ -250,7 +250,6 @@ function imageUrl(s) {
 export function vehiclePayload(f) {
   const p = {};
 
-  // Basic vehicle information
 
   for (const k of [
     "make",
