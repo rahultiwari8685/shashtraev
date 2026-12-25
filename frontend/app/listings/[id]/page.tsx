@@ -1,5 +1,9 @@
-import { Detail } from '@/components/listing';
-export default async function Page({ params }: { params: Promise<{ id: string }> }) {
-    const { id } = await params;
-    return <Detail id={id} />;
+import { Detail } from "@/components/listing";
+export default async function Page({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
+  return <Detail id={id} />;
 }

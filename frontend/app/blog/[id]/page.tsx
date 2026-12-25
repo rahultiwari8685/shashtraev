@@ -1,5 +1,9 @@
-import { BlogDetail } from '@/components/blog-detail';
-export default async function Page({ params }: { params: Promise<{ id: string }> }) {
-    const { id } = await params;
-    return <BlogDetail id={id} />;
+import { BlogDetail } from "@/components/blog-detail";
+export default async function Page({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
+  return <BlogDetail id={id} />;
 }
